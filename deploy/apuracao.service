@@ -1,0 +1,24 @@
+# systemd: coletor + modelo + envio ao R2, reiniciando sozinho em caso de falha.
+# Instalado por deploy/instalar_servico.sh. Liga no dia:  sudo systemctl enable --now apuracao
+# Desliga depois:  sudo systemctl disable --now apuracao     Log:  journalctl -u apuracao -f
+[Unit]
+Description=Apuracao 2026 - coletor TSE, modelo e publicacao no R2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=apuracao
+WorkingDirectory=/srv/apuracao
+EnvironmentFile=/srv/apuracao/.env
+ExecStart=/srv/apuracao/.venv/bin/python -m eleicao.run --eleicao 2026 --modo principal
+Restart=always
+RestartSec=3
+# isolamento: só escreve nas pastas de saída, sem privilégios
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/apuracao/site/data /srv/apuracao/data/archive /srv/apuracao/logs
+
+[Install]
+WantedBy=multi-user.target

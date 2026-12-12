@@ -1,0 +1,285 @@
+<title>A virada de Lula em 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Relatório editorial de uma coluna (68ch) com figuras que se alargam até 960px; cores só para os dois lados */
+:root {
+  --papel: #f5f6f8; --folha: #ffffff; --tinta: #14181e; --tinta-2: #4a5361; --tinta-3: #6d7685; --linha: #e1e4e9;
+  --pt: #c8102e; --pl: #1d4f91; --neutro: #cfd4dc; --alerta: #b45309;
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papel: #0d1116; --folha: #151b22; --tinta: #e8ecf1; --tinta-2: #a9b2bf; --tinta-3: #808a98; --linha: #26303b;
+  --pt: #ff5a6b; --pl: #6aa4ff; --neutro: #3a4450; --alerta: #f59e0b; color-scheme: dark } }
+:root[data-theme="dark"] { --papel: #0d1116; --folha: #151b22; --tinta: #e8ecf1; --tinta-2: #a9b2bf; --tinta-3: #808a98; --linha: #26303b;
+  --pt: #ff5a6b; --pl: #6aa4ff; --neutro: #3a4450; --alerta: #f59e0b; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--papel); color: var(--tinta); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+main { max-width: 960px; margin: 0 auto; padding-block: 48px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+section, header { display: grid; gap: 16px; min-width: 0; }
+.texto > p, .texto > ul, header p { max-width: 68ch; }
+h1, h2 { font-family: var(--serif); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; max-width: 20ch; }
+h2 { font-size: 1.6rem; line-height: 1.2; }
+p, ul { margin: 0; }
+ul { padding-left: 1.2em; display: grid; gap: 6px; }
+.olho { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-3); }
+.lede { font-size: 1.2rem; color: var(--tinta-2); }
+.pt-t { color: var(--pt); font-weight: 600; } .pl-t { color: var(--pl); font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.forte { font-weight: 700; }
+.nota { font-size: 0.875rem; color: var(--tinta-3); max-width: 75ch; }
+.placar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.placar div { background: var(--folha); padding: 16px 20px; display: grid; gap: 2px; }
+.placar dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); }
+.placar dd { margin: 0; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.placar dd b { font-family: var(--serif); font-size: 1.6rem; }
+.figura { background: var(--folha); border: 1px solid var(--linha); border-radius: 8px; padding: 24px; display: grid; gap: 14px; min-width: 0; }
+.figura h3 { margin: 0; font-size: 1rem; }
+.conta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.conta div { border-top: 2px solid var(--linha); padding-top: 8px; display: grid; }
+.conta small { color: var(--tinta-3); font-size: 0.8rem; }
+.conta b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.conta .total { border-top-color: var(--tinta); }
+.pilha { position: relative; display: flex; height: 36px; border-radius: 6px; overflow: hidden; background: var(--neutro); }
+.pilha span { display: flex; align-items: center; padding: 0 10px; color: #fff; font-weight: 600; font-size: 0.85rem; white-space: nowrap; overflow: hidden; }
+.pilha .pt { background: var(--pt); } .pilha .pl { background: var(--pl); } .pilha .ou { background: var(--neutro); }
+.pilha .limiar { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--tinta); }
+.pilha.fina { height: 12px; border-radius: 3px; min-width: 120px; }
+.legenda-pilha { font-size: 0.85rem; color: var(--tinta-2); }
+.rolavel { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: middle; }
+thead th { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+thead th.num { text-align: right; }
+tbody th { font-weight: 600; white-space: nowrap; }
+tbody th small, td small { display: block; font-weight: 400; color: var(--tinta-3); font-size: 0.75rem; }
+tr.incerto { color: var(--tinta-3); }
+td.alta { color: var(--alerta); font-weight: 700; }
+.pares { display: grid; gap: 12px; }
+.par { display: grid; grid-template-columns: 170px minmax(0, 1fr) 90px; gap: 12px; align-items: center; }
+.par-nome { display: grid; } .par-nome small { color: var(--tinta-3); font-size: 0.8rem; }
+.par-barras { display: grid; gap: 3px; }
+.par-barras .b { height: 18px; border-radius: 3px; position: relative; min-width: 2px; }
+.par-barras .b span { position: absolute; left: calc(100% + 6px); top: 0; font-size: 0.78rem; line-height: 18px; white-space: nowrap; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.b.pt { background: var(--pt); } .b.pl { background: var(--pl); }
+.par-saldo { font-weight: 700; }
+.porte { display: grid; grid-template-columns: 180px minmax(0, 1fr) 90px; gap: 12px; align-items: center; }
+.porte-nome { display: grid; } .porte-nome small { color: var(--tinta-3); font-size: 0.8rem; }
+.porte-barra { height: 14px; background: var(--neutro); border-radius: 3px; overflow: hidden; } .porte-barra i { display: block; height: 100%; background: var(--pt); }
+.dois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.chave { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; color: var(--tinta-2); }
+.chave i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .conta, .dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .par, .porte { grid-template-columns: minmax(0, 1fr) 80px; }
+  .par-barras, .porte-barra { grid-column: 1 / -1; grid-row: 2; }
+  .par-barras .b span { display: none; }
+  .figura { padding: 16px; }
+}
+@media (max-width: 480px) { .dois, .placar { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<main>
+<header>
+  <p class="olho">Eleição presidencial 2026 · resultado final do TSE</p>
+  <h1>Como Lula saiu atrás no 1º turno e venceu o 2º</h1>
+  <p class="lede">Lula terminou o 1º turno 2,22 mi de votos atrás de Flávio Bolsonaro e venceu o 2º turno por 4,43 mi. A virada de 6,66 mi de votos veio de três fontes: os eleitores dos outros candidatos, quem tinha votado branco ou nulo e quem não tinha ido votar. Lula ficou com 73,6% desses votos novos.</p>
+  <dl class="placar">
+    <div><dt>1º turno · 4 de outubro</dt><dd><span class="pt-t">Lula 53,88 mi</span> · <span class="pl-t">Flávio 56,10 mi</span></dd><dd>Lula com <b>48,99%</b> dos votos dos dois</dd></div>
+    <div><dt>2º turno · 25 de outubro</dt><dd><span class="pt-t">Lula 64,26 mi</span> · <span class="pl-t">Flávio 59,83 mi</span></dd><dd>Lula com <b>51,79%</b> dos votos válidos</dd></div>
+  </dl>
+</header>
+
+<section class="texto">
+  <h2>A conta da virada</h2>
+  <p>Do 1º para o 2º turno entraram 14,10 mi de votos válidos que não eram de Lula nem de Flávio. Para passar à frente, Lula precisava de 57,9% deles. Ficou com 73,6%: ganhou 10,38 mi de votos, contra 3,72 mi de Flávio.</p>
+  <div class="figura">
+    <div class="conta">
+      <div><small>Votos dos outros candidatos no 1º turno</small><b>9,32 mi</b></div>
+      <div><small>Menos brancos e nulos (5,97 mi → 4,15 mi)</small><b>1,82 mi</b></div>
+      <div><small>Mais eleitores votando</small><b>2,96 mi</b></div>
+      <div class="total"><small>Votos válidos novos</small><b>14,10 mi</b></div>
+    </div>
+    <div class="pilha" role="img" aria-label="Lula ficou com 73,6% e Flávio com 26,4% dos votos válidos novos">
+<span class="pt" style="width:73.60%">Lula 10,38 mi · 74%</span><span class="pl" style="width:26.40%">Flávio 3,72 mi</span>
+<i class="limiar" style="left:57.89%"></i></div>
+<p class="legenda-pilha"><span>Linha: 57,9% dos votos novos era o mínimo de que Lula precisava para passar à frente.</span></p>
+  </div>
+</section>
+
+<section class="texto">
+  <h2>Para onde foram os eleitores dos outros candidatos</h2>
+  <p>O TSE não diz como cada eleitor votou. A estimativa abaixo compara, em todos os municípios, os votos de cada candidato no 1º turno com os votos de Lula e Flávio no 2º. Ela mostra tendências entre lugares, não o voto de pessoas, e as faixas indicam a margem da estimativa.</p>
+  <div class="figura">
+    <div class="chave"><span><i style="background:var(--pt)"></i>foi para Lula</span><span><i style="background:var(--pl)"></i>foi para Flávio</span><span><i style="background:var(--neutro)"></i>branco, nulo ou não votou</span></div>
+    <div class="rolavel"><table>
+      <thead><tr><th scope="col">Voto no 1º turno</th><th scope="col"></th><th scope="col" class="num">Lula</th><th scope="col" class="num">Flávio</th><th scope="col" class="num">Outro</th></tr></thead>
+      <tbody><tr><th scope="row">Renan Santos<small>2,67 mi no 1º turno</small></th>
+<td><div class="pilha fina"><span class="pt" style="width:46.1%"></span><span class="pl" style="width:41.5%"></span><span class="ou" style="width:12.3%"></span></div></td>
+<td class="num pt-t">46%<small>39%–53%</small></td><td class="num pl-t">42%<small>36%–48%</small></td><td class="num">12%</td></tr>
+<tr><th scope="row">Ronaldo Caiado<small>2,60 mi no 1º turno</small></th>
+<td><div class="pilha fina"><span class="pt" style="width:40.3%"></span><span class="pl" style="width:53.5%"></span><span class="ou" style="width:6.3%"></span></div></td>
+<td class="num pt-t">40%<small>38%–42%</small></td><td class="num pl-t">54%<small>52%–56%</small></td><td class="num">6%</td></tr>
+<tr><th scope="row">Romeu Zema e demais<small>0,59 mi no 1º turno</small></th>
+<td><div class="pilha fina"><span class="pt" style="width:35.0%"></span><span class="pl" style="width:59.1%"></span><span class="ou" style="width:5.9%"></span></div></td>
+<td class="num pt-t">35%<small>28%–41%</small></td><td class="num pl-t">59%<small>54%–66%</small></td><td class="num">6%</td></tr>
+<tr><th scope="row">Branco ou nulo no 1º turno<small>5,96 mi no 1º turno</small></th>
+<td><div class="pilha fina"><span class="pt" style="width:70.4%"></span><span class="pl" style="width:0.0%"></span><span class="ou" style="width:29.6%"></span></div></td>
+<td class="num pt-t">70%<small>68%–72%</small></td><td class="num pl-t">0%<small>0%–0%</small></td><td class="num">30%</td></tr>
+<tr class="incerto"><th scope="row">Augusto Cury<small>3,44 mi no 1º turno</small></th>
+<td><div class="pilha fina"><span class="pt" style="width:33.8%"></span><span class="pl" style="width:0.0%"></span><span class="ou" style="width:66.2%"></span></div></td>
+<td class="num pt-t">34%<small>0%–63%</small></td><td class="num pl-t">0%<small>0%–0%</small></td><td class="num">66%</td></tr></tbody>
+    </table></div>
+    <p class="nota">Estimativa por regressão ecológica entre os 5.570 municípios, ponderada pelo eleitorado e com faixas de 90% por reamostragem. O voto de Augusto Cury é o menos claro: a estimativa varia demais para dizer para onde foi.</p>
+  </div>
+  <p>Os sinais mais firmes: quem votou branco ou nulo no 1º turno e decidiu escolher um lado foi sobretudo para Lula, e os eleitores de Renan Santos se dividiram quase ao meio, com leve vantagem para Lula. Caiado e Zema transferiram mais para Flávio, mas não o bastante. Nos municípios em que os outros candidatos foram mais fortes, Lula também cresceu mais (correlação de 0,50 entre o voto nos terceiros e o ganho de Lula; 0,52 só com Renan).</p>
+</section>
+
+<section class="texto">
+  <h2>Mais gente votou, nos redutos dos dois</h2>
+  <p>A abstenção caiu de 21,08% para 19,22%. A queda foi praticamente igual onde Lula venceu o 1º turno (−1,8 p.p.) e onde Flávio venceu (−1,9 p.p.). Ou seja, Lula não ganhou por levar mais eleitores dele às urnas. Ganhou porque cresceu também no território do adversário: nos municípios em que Flávio venceu o 1º turno, Lula somou 5,63 mi de votos e Flávio, 2,70 mi. Onde Lula já tinha vencido, foram 4,70 mi para ele e 0,99 mi para Flávio.</p>
+  <p>A exceção foi o Norte. Lá a abstenção subiu, principalmente no Amapá, em Roraima e no Acre, e Flávio terminou com menos votos do que no 1º turno em Acre, Amapá, Roraima, Maranhão, Amazonas, Tocantins. A correlação entre a mudança da abstenção e o ganho de Lula em cada município é quase nula (-0,08), o que reforça que a virada veio da troca de votos, não do comparecimento.</p>
+</section>
+
+<section class="texto">
+  <h2>Onde cada um cresceu</h2>
+  <p>Lula aumentou sua parte dos votos em todos os 27 estados. Sudeste e Nordeste responderam por 81% do saldo da virada; só o estado de São Paulo deu 1,40 mi de saldo a Lula.</p>
+  <div class="figura">
+    <h3>Votos ganhos do 1º para o 2º turno, por região</h3>
+    <div class="chave"><span><i style="background:var(--pt)"></i>Lula</span><span><i style="background:var(--pl)"></i>Flávio</span><span>À direita: saldo para Lula</span></div>
+    <div class="pares"><div class="par"><div class="par-nome"><b>Sudeste</b><small>43,6% → 47,2% para Lula</small></div>
+<div class="par-barras"><div class="b pt" style="width:100.0%"><span>+4.800 mil</span></div><div class="b pl" style="width:40.5%"><span>+1.945 mil</span></div></div>
+<div class="par-saldo num">+2.855 mil</div></div>
+<div class="par"><div class="par-nome"><b>Nordeste</b><small>67,4% → 69,4% para Lula</small></div>
+<div class="par-barras"><div class="b pt" style="width:61.6%"><span>+2.956 mil</span></div><div class="b pl" style="width:8.3%"><span>+398 mil</span></div></div>
+<div class="par-saldo num">+2.558 mil</div></div>
+<div class="par"><div class="par-nome"><b>Sul</b><small>34,2% → 37,4% para Lula</small></div>
+<div class="par-barras"><div class="b pt" style="width:27.8%"><span>+1.333 mil</span></div><div class="b pl" style="width:18.1%"><span>+867 mil</span></div></div>
+<div class="par-saldo num">+466 mil</div></div>
+<div class="par"><div class="par-nome"><b>Norte</b><small>47,6% → 50,0% para Lula</small></div>
+<div class="par-barras"><div class="b pt" style="width:9.9%"><span>+474 mil</span></div><div class="b pl" style="width:0.4%"><span>+14 mil</span></div></div>
+<div class="par-saldo num">+460 mil</div></div>
+<div class="par"><div class="par-nome"><b>Centro-Oeste</b><small>36,6% → 40,0% para Lula</small></div>
+<div class="par-barras"><div class="b pt" style="width:16.1%"><span>+771 mil</span></div><div class="b pl" style="width:9.8%"><span>+470 mil</span></div></div>
+<div class="par-saldo num">+300 mil</div></div></div>
+  </div>
+  <div class="figura">
+    <h3>Estados, do maior para o menor saldo de Lula</h3>
+    <div class="rolavel"><table>
+      <thead><tr><th scope="col">Estado</th><th scope="col" class="num">Lula 1º</th><th scope="col" class="num">Lula 2º</th><th scope="col" class="num">Variação</th><th scope="col" class="num">+ Lula</th><th scope="col" class="num">+ Flávio</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Abst. 1º</th><th scope="col" class="num">Abst. 2º</th><th scope="col" class="num">Mudança</th></tr></thead>
+      <tbody><tr><th scope="row">São Paulo</th><td class="num">42,4%</td><td class="num">46,2%</td><td class="num pt-t">+3,8 p.p.</td>
+<td class="num">+2.614 mil</td><td class="num">+1.217 mil</td><td class="num forte">+1.397 mil</td><td class="num">22,5%</td><td class="num">19,8%</td><td class="num ">−2,7 p.p.</td></tr>
+<tr><th scope="row">Minas Gerais</th><td class="num">47,3%</td><td class="num">50,4%</td><td class="num pt-t">+3,1 p.p.</td>
+<td class="num">+1.162 mil</td><td class="num">+464 mil</td><td class="num forte">+698 mil</td><td class="num">22,8%</td><td class="num">20,3%</td><td class="num ">−2,5 p.p.</td></tr>
+<tr><th scope="row">Rio de Janeiro</th><td class="num">42,6%</td><td class="num">46,9%</td><td class="num pt-t">+4,3 p.p.</td>
+<td class="num">+872 mil</td><td class="num">+202 mil</td><td class="num forte">+670 mil</td><td class="num">23,3%</td><td class="num">21,6%</td><td class="num ">−1,7 p.p.</td></tr>
+<tr><th scope="row">Bahia</th><td class="num">69,9%</td><td class="num">71,3%</td><td class="num pt-t">+1,4 p.p.</td>
+<td class="num">+820 mil</td><td class="num">+166 mil</td><td class="num forte">+654 mil</td><td class="num">20,0%</td><td class="num">16,7%</td><td class="num ">−3,3 p.p.</td></tr>
+<tr><th scope="row">Pernambuco</th><td class="num">67,2%</td><td class="num">69,2%</td><td class="num pt-t">+2,0 p.p.</td>
+<td class="num">+564 mil</td><td class="num">+95 mil</td><td class="num forte">+469 mil</td><td class="num">18,2%</td><td class="num">15,2%</td><td class="num ">−3,0 p.p.</td></tr>
+<tr><th scope="row">Ceará</th><td class="num">66,9%</td><td class="num">68,9%</td><td class="num pt-t">+2,0 p.p.</td>
+<td class="num">+481 mil</td><td class="num">+63 mil</td><td class="num forte">+418 mil</td><td class="num">15,5%</td><td class="num">13,9%</td><td class="num ">−1,6 p.p.</td></tr>
+<tr><th scope="row">Maranhão</th><td class="num">67,4%</td><td class="num">69,5%</td><td class="num pt-t">+2,1 p.p.</td>
+<td class="num">+242 mil</td><td class="num">−9 mil</td><td class="num forte">+251 mil</td><td class="num">19,7%</td><td class="num">20,4%</td><td class="num alta">+0,6 p.p.</td></tr>
+<tr><th scope="row">Rio Grande do Sul</th><td class="num">39,1%</td><td class="num">42,2%</td><td class="num pt-t">+3,1 p.p.</td>
+<td class="num">+530 mil</td><td class="num">+301 mil</td><td class="num forte">+229 mil</td><td class="num">21,4%</td><td class="num">19,2%</td><td class="num ">−2,2 p.p.</td></tr>
+<tr><th scope="row">Pará</th><td class="num">52,9%</td><td class="num">55,0%</td><td class="num pt-t">+2,1 p.p.</td>
+<td class="num">+263 mil</td><td class="num">+36 mil</td><td class="num forte">+227 mil</td><td class="num">19,1%</td><td class="num">20,3%</td><td class="num alta">+1,2 p.p.</td></tr>
+<tr><th scope="row">Paraíba</th><td class="num">65,0%</td><td class="num">67,5%</td><td class="num pt-t">+2,5 p.p.</td>
+<td class="num">+253 mil</td><td class="num">+34 mil</td><td class="num forte">+219 mil</td><td class="num">17,4%</td><td class="num">15,5%</td><td class="num ">−1,8 p.p.</td></tr>
+<tr><th scope="row">Paraná</th><td class="num">34,2%</td><td class="num">37,4%</td><td class="num pt-t">+3,2 p.p.</td>
+<td class="num">+512 mil</td><td class="num">+346 mil</td><td class="num forte">+166 mil</td><td class="num">20,6%</td><td class="num">18,0%</td><td class="num ">−2,5 p.p.</td></tr>
+<tr><th scope="row">Rio Grande do Norte</th><td class="num">63,2%</td><td class="num">65,7%</td><td class="num pt-t">+2,5 p.p.</td>
+<td class="num">+176 mil</td><td class="num">+17 mil</td><td class="num forte">+159 mil</td><td class="num">18,4%</td><td class="num">16,1%</td><td class="num ">−2,3 p.p.</td></tr>
+<tr><th scope="row">Alagoas</th><td class="num">57,5%</td><td class="num">60,8%</td><td class="num pt-t">+3,3 p.p.</td>
+<td class="num">+157 mil</td><td class="num">+8 mil</td><td class="num forte">+149 mil</td><td class="num">20,6%</td><td class="num">20,1%</td><td class="num ">−0,5 p.p.</td></tr>
+<tr><th scope="row">Piauí</th><td class="num">74,7%</td><td class="num">75,9%</td><td class="num pt-t">+1,2 p.p.</td>
+<td class="num">+130 mil</td><td class="num">+9 mil</td><td class="num forte">+121 mil</td><td class="num">17,2%</td><td class="num">17,2%</td><td class="num ">+0,0 p.p.</td></tr>
+<tr><th scope="row">Sergipe</th><td class="num">67,2%</td><td class="num">69,5%</td><td class="num pt-t">+2,3 p.p.</td>
+<td class="num">+133 mil</td><td class="num">+16 mil</td><td class="num forte">+118 mil</td><td class="num">17,3%</td><td class="num">15,7%</td><td class="num ">−1,6 p.p.</td></tr>
+<tr><th scope="row">Goiás</th><td class="num">36,7%</td><td class="num">40,3%</td><td class="num pt-t">+3,7 p.p.</td>
+<td class="num">+397 mil</td><td class="num">+293 mil</td><td class="num forte">+103 mil</td><td class="num">21,8%</td><td class="num">20,3%</td><td class="num ">−1,5 p.p.</td></tr>
+<tr><th scope="row">Amazonas</th><td class="num">51,7%</td><td class="num">54,0%</td><td class="num pt-t">+2,3 p.p.</td>
+<td class="num">+99 mil</td><td class="num">−2 mil</td><td class="num forte">+100 mil</td><td class="num">20,2%</td><td class="num">21,7%</td><td class="num alta">+1,5 p.p.</td></tr>
+<tr><th scope="row">Espírito Santo</th><td class="num">40,8%</td><td class="num">43,6%</td><td class="num pt-t">+2,8 p.p.</td>
+<td class="num">+152 mil</td><td class="num">+61 mil</td><td class="num forte">+91 mil</td><td class="num">21,4%</td><td class="num">19,5%</td><td class="num ">−1,9 p.p.</td></tr>
+<tr><th scope="row">Distrito Federal</th><td class="num">42,6%</td><td class="num">45,7%</td><td class="num pt-t">+3,1 p.p.</td>
+<td class="num">+150 mil</td><td class="num">+70 mil</td><td class="num forte">+80 mil</td><td class="num">18,9%</td><td class="num">17,3%</td><td class="num ">−1,6 p.p.</td></tr>
+<tr><th scope="row">Santa Catarina</th><td class="num">27,3%</td><td class="num">30,6%</td><td class="num pt-t">+3,3 p.p.</td>
+<td class="num">+291 mil</td><td class="num">+220 mil</td><td class="num forte">+71 mil</td><td class="num">18,9%</td><td class="num">17,0%</td><td class="num ">−2,0 p.p.</td></tr>
+<tr><th scope="row">Mato Grosso</th><td class="num">30,9%</td><td class="num">33,9%</td><td class="num pt-t">+3,0 p.p.</td>
+<td class="num">+112 mil</td><td class="num">+53 mil</td><td class="num forte">+60 mil</td><td class="num">22,2%</td><td class="num">20,9%</td><td class="num ">−1,3 p.p.</td></tr>
+<tr><th scope="row">Mato Grosso do Sul</th><td class="num">37,2%</td><td class="num">40,4%</td><td class="num pt-t">+3,2 p.p.</td>
+<td class="num">+112 mil</td><td class="num">+55 mil</td><td class="num forte">+58 mil</td><td class="num">23,9%</td><td class="num">21,2%</td><td class="num ">−2,6 p.p.</td></tr>
+<tr><th scope="row">Tocantins</th><td class="num">46,3%</td><td class="num">48,6%</td><td class="num pt-t">+2,4 p.p.</td>
+<td class="num">+39 mil</td><td class="num">−1 mil</td><td class="num forte">+40 mil</td><td class="num">18,3%</td><td class="num">19,2%</td><td class="num alta">+0,9 p.p.</td></tr>
+<tr><th scope="row">Acre</th><td class="num">30,8%</td><td class="num">33,4%</td><td class="num pt-t">+2,6 p.p.</td>
+<td class="num">+10 mil</td><td class="num">−15 mil</td><td class="num forte">+25 mil</td><td class="num">20,4%</td><td class="num">26,1%</td><td class="num alta">+5,6 p.p.</td></tr>
+<tr><th scope="row">Amapá</th><td class="num">50,0%</td><td class="num">52,9%</td><td class="num pt-t">+2,9 p.p.</td>
+<td class="num">+10 mil</td><td class="num">−14 mil</td><td class="num forte">+24 mil</td><td class="num">17,4%</td><td class="num">25,5%</td><td class="num alta">+8,1 p.p.</td></tr>
+<tr><th scope="row">Rondônia</th><td class="num">27,7%</td><td class="num">30,4%</td><td class="num pt-t">+2,7 p.p.</td>
+<td class="num">+44 mil</td><td class="num">+21 mil</td><td class="num forte">+22 mil</td><td class="num">21,7%</td><td class="num">21,9%</td><td class="num ">+0,2 p.p.</td></tr>
+<tr><th scope="row">Roraima</th><td class="num">24,3%</td><td class="num">27,5%</td><td class="num pt-t">+3,2 p.p.</td>
+<td class="num">+9 mil</td><td class="num">−12 mil</td><td class="num forte">+21 mil</td><td class="num">17,1%</td><td class="num">23,1%</td><td class="num alta">+6,0 p.p.</td></tr></tbody>
+    </table></div>
+    <p class="nota">Percentuais de Lula sobre os votos dos dois candidatos. Em laranja, estados onde a abstenção subiu.</p>
+  </div>
+</section>
+
+<section class="texto">
+  <h2>As cidades grandes decidiram</h2>
+  <p>Lula ganhou mais terreno nas cidades médias e grandes do que nas pequenas. Ele virou 218 municípios que tinha perdido no 1º turno, onde vivem 10,9 mi de eleitores, entre eles a cidade do Rio de Janeiro. Flávio virou 4, todos pequenos.</p>
+  <div class="figura">
+    <h3>Ganho de Lula na parte dos votos, pelo tamanho do município</h3>
+    <div class="porte"><span class="porte-nome">até 10 mil<small>15,8 mi eleitores</small></span><span class="porte-barra"><i style="width:46.3%"></i></span><span class="num pt-t">+1,9 p.p.</span></div>
+<div class="porte"><span class="porte-nome">10–50 mil<small>44,1 mi eleitores</small></span><span class="porte-barra"><i style="width:55.8%"></i></span><span class="num pt-t">+2,2 p.p.</span></div>
+<div class="porte"><span class="porte-nome">50–200 mil<small>35,9 mi eleitores</small></span><span class="porte-barra"><i style="width:82.1%"></i></span><span class="num pt-t">+3,3 p.p.</span></div>
+<div class="porte"><span class="porte-nome">200 mil–1 mi<small>32,8 mi eleitores</small></span><span class="porte-barra"><i style="width:87.5%"></i></span><span class="num pt-t">+3,5 p.p.</span></div>
+<div class="porte"><span class="porte-nome">mais de 1 mi<small>29,3 mi eleitores</small></span><span class="porte-barra"><i style="width:75.9%"></i></span><span class="num pt-t">+3,0 p.p.</span></div>
+  </div>
+  <div class="dois">
+    <div class="figura">
+      <h3>Maiores saldos para Lula</h3>
+      <div class="rolavel"><table><thead><tr><th scope="col">Município</th><th scope="col" class="num">1º</th><th scope="col" class="num">2º</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Abst.</th></tr></thead><tbody><tr><th scope="row">São Paulo <small>SP</small></th><td class="num">52,5%</td><td class="num">55,5%</td><td class="num forte">+475 mil</td><td class="num">−3,0 p.p.</td></tr>
+<tr><th scope="row">Rio de Janeiro <small>RJ</small></th><td class="num">47,8%</td><td class="num">51,5%</td><td class="num forte">+251 mil</td><td class="num">−3,2 p.p.</td></tr>
+<tr><th scope="row">Salvador <small>BA</small></th><td class="num">70,7%</td><td class="num">73,2%</td><td class="num forte">+179 mil</td><td class="num">−4,4 p.p.</td></tr>
+<tr><th scope="row">Fortaleza <small>CE</small></th><td class="num">57,6%</td><td class="num">60,1%</td><td class="num forte">+102 mil</td><td class="num">−2,0 p.p.</td></tr>
+<tr><th scope="row">Brasília <small>DF</small></th><td class="num">42,6%</td><td class="num">45,7%</td><td class="num forte">+80 mil</td><td class="num">−1,6 p.p.</td></tr>
+<tr><th scope="row">Belo Horizonte <small>MG</small></th><td class="num">46,1%</td><td class="num">49,2%</td><td class="num forte">+75 mil</td><td class="num">−2,9 p.p.</td></tr>
+<tr><th scope="row">Recife <small>PE</small></th><td class="num">59,0%</td><td class="num">61,3%</td><td class="num forte">+67 mil</td><td class="num">−2,3 p.p.</td></tr>
+<tr><th scope="row">Manaus <small>AM</small></th><td class="num">40,6%</td><td class="num">44,2%</td><td class="num forte">+65 mil</td><td class="num">+0,3 p.p.</td></tr>
+<tr><th scope="row">Belém <small>PA</small></th><td class="num">52,3%</td><td class="num">55,0%</td><td class="num forte">+50 mil</td><td class="num">−0,8 p.p.</td></tr>
+<tr><th scope="row">Guarulhos <small>SP</small></th><td class="num">45,0%</td><td class="num">48,9%</td><td class="num forte">+48 mil</td><td class="num">−1,7 p.p.</td></tr></tbody></table></div>
+    </div>
+    <div class="figura">
+      <h3>Maiores municípios que viraram para Lula</h3>
+      <div class="rolavel"><table><thead><tr><th scope="col">Município</th><th scope="col" class="num">1º</th><th scope="col" class="num">2º</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Abst.</th></tr></thead><tbody><tr><th scope="row">Rio de Janeiro <small>RJ</small></th><td class="num">47,8%</td><td class="num">51,5%</td><td class="num forte">+251 mil</td><td class="num">−3,2 p.p.</td></tr>
+<tr><th scope="row">Osasco <small>SP</small></th><td class="num">48,8%</td><td class="num">52,4%</td><td class="num forte">+30 mil</td><td class="num">−3,0 p.p.</td></tr>
+<tr><th scope="row">Ananindeua <small>PA</small></th><td class="num">49,4%</td><td class="num">52,6%</td><td class="num forte">+18 mil</td><td class="num">+0,3 p.p.</td></tr>
+<tr><th scope="row">Macapá <small>AP</small></th><td class="num">47,9%</td><td class="num">51,0%</td><td class="num forte">+15 mil</td><td class="num">+6,0 p.p.</td></tr>
+<tr><th scope="row">São Vicente <small>SP</small></th><td class="num">45,8%</td><td class="num">50,4%</td><td class="num forte">+15 mil</td><td class="num">−3,1 p.p.</td></tr>
+<tr><th scope="row">Ribeirão das Neves <small>MG</small></th><td class="num">48,6%</td><td class="num">52,3%</td><td class="num forte">+12 mil</td><td class="num">−2,3 p.p.</td></tr>
+<tr><th scope="row">Cotia <small>SP</small></th><td class="num">47,5%</td><td class="num">51,2%</td><td class="num forte">+10 mil</td><td class="num">−2,7 p.p.</td></tr>
+<tr><th scope="row">Araraquara <small>SP</small></th><td class="num">49,5%</td><td class="num">52,1%</td><td class="num forte">+7 mil</td><td class="num">−2,6 p.p.</td></tr>
+<tr><th scope="row">Santa Luzia <small>MG</small></th><td class="num">46,4%</td><td class="num">50,7%</td><td class="num forte">+10 mil</td><td class="num">−2,2 p.p.</td></tr>
+<tr><th scope="row">Alvorada <small>RS</small></th><td class="num">47,9%</td><td class="num">51,9%</td><td class="num forte">+8 mil</td><td class="num">−2,9 p.p.</td></tr></tbody></table></div>
+    </div>
+  </div>
+  <p class="nota">1º e 2º: parte de Lula nos votos dos dois candidatos. Abst.: mudança da abstenção em pontos percentuais.</p>
+</section>
+
+<section class="texto">
+  <h2>Em resumo</h2>
+  <ul>
+    <li>Lula precisava de 57,9% dos 14,10 mi de votos válidos novos e ficou com 73,6%.</li>
+    <li>Os votos que trocaram de lugar pesaram mais que a abstenção: ela caiu quase igual nos redutos dos dois.</li>
+    <li>Lula cresceu dentro do território de Flávio, sobretudo nas cidades grandes do Sudeste.</li>
+    <li>Onde a abstenção subiu, no Norte, quem perdeu votos foi Flávio.</li>
+  </ul>
+  <p class="nota">Fontes: arquivos oficiais de resultado do TSE por município (2º turno, versão final de 25/10/2026) e boletins por seção do 1º turno de 2026. Abstenção do 1º turno pelo eleitorado apto de cada seção. Exterior incluído nos totais nacionais e fora das análises por região e município.</p>
+</section>
+</main>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa eleitoral 2026</title>
+<meta name="description" content="Mapa da apuração oficial do 2º turno presidencial de 2026 por estado e município, com o ranking dos municípios já apurados e dos que mais contabilizaram votos. Dados públicos do TSE.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="js/comum.js" defer></script>
+<script src="js/mapa.js" defer></script>
+</head>
+<body class="pagina-mapa">
+<a class="pular" href="#ranking">Pular para o ranking da apuração</a>
+<header class="barra-topo" id="barra-topo">
+  <div class="envelope barra-topo-in">
+    <a class="marca" href="index.html" data-pagina="index.html">
+      <span class="marca-nome">Apuração 2026</span>
+      <span class="marca-sub">Presidente · 2º turno</span>
+    </a>
+    <nav class="nav-paginas" aria-label="Páginas do site">
+      <a href="index.html" data-pagina="index.html"><span class="nav-longo">Apuração e Comparações</span><span class="nav-curto">Apuração</span></a>
+      <a href="analise.html" data-pagina="analise.html"><span class="nav-longo">Projeções e Análises</span><span class="nav-curto">Projeções</span></a>
+      <a href="mapa.html" data-pagina="mapa.html" aria-current="page"><span class="nav-longo">Mapa Eleitoral</span><span class="nav-curto">Mapa</span></a>
+    </nav>
+    <div class="estado-wrap">
+      <span id="estado" class="pilula">Conectando</span>
+      <span id="hora" class="hora"></span>
+    </div>
+  </div>
+</header>
+
+<main class="envelope mapa-pagina" id="conteudo">
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <!-- Mapa: só dados oficiais já totalizados pelo TSE -->
+  <section class="mapa-area" aria-labelledby="t-mapa">
+    <div class="mapa-barra">
+      <div>
+        <p class="sobretitulo">Resultado oficial do TSE · votos já totalizados</p>
+        <h1 id="t-mapa" class="mapa-titulo">Mapa eleitoral</h1>
+      </div>
+      <div class="seletor" id="m-modo" role="group" aria-label="O que o mapa mostra">
+        <button type="button" data-modo="placar">Placar parcial</button>
+        <button type="button" data-modo="variacao">Variação</button>
+        <button type="button" data-modo="apuracao">Apuração</button>
+      </div>
+    </div>
+    <nav class="trilha" id="m-trilha" aria-label="Território no mapa"></nav>
+    <div class="mapa-geo" id="m-mapa">
+      <div class="mapa-zoom" role="group" aria-label="Zoom do mapa">
+        <button type="button" id="m-mais" aria-label="Aproximar">+</button>
+        <button type="button" id="m-menos" aria-label="Afastar">−</button>
+        <button type="button" id="m-enquadrar" aria-label="Enquadrar a seleção" title="Enquadrar a seleção">⤢</button>
+      </div>
+      <div class="mapa-dica" id="m-dica" hidden></div>
+      <div class="mapa-resultado" id="m-cartao" aria-live="polite" hidden></div>
+      <p class="mapa-carregando" id="m-carregando">Carregando o mapa…</p>
+    </div>
+    <div class="mapa-legenda" id="m-legenda" aria-live="polite"></div>
+  </section>
+
+  <!-- Painel: seleção e ranking (no celular, gaveta inferior) -->
+  <aside class="painel" id="m-painel" aria-label="Detalhes e ranking da apuração">
+    <button type="button" class="painel-alca" id="m-alca" aria-expanded="false" aria-controls="m-painel-corpo">
+      <span class="alca-barra" aria-hidden="true"></span>
+      <span class="alca-txt" id="m-alca-txt">Ranking da apuração e detalhes</span>
+    </button>
+    <div class="painel-corpo" id="m-painel-corpo">
+      <section class="cartao painel-secao" aria-labelledby="t-selecao">
+        <h2 id="t-selecao" class="sr-only">Território selecionado</h2>
+        <div class="filtros filtros-painel">
+          <div class="campo"><label for="m-reg">Região</label><select id="m-reg"><option value="">Brasil</option></select></div>
+          <div class="campo"><label for="m-uf">Estado</label><select id="m-uf"><option value="">Todos</option></select></div>
+          <div class="campo"><label for="m-cen">Comparar com</label><select id="m-cen"></select></div>
+        </div>
+        <div class="m-detalhe" id="m-detalhe" aria-live="polite"><p class="vazio">Carregando…</p></div>
+      </section>
+
+      <section class="cartao painel-secao" id="ranking" aria-labelledby="t-ranking" tabindex="-1">
+        <div>
+          <p class="sobretitulo" id="r-escopo">Brasil</p>
+          <h2 id="t-ranking" class="painel-titulo">Ranking da apuração</h2>
+        </div>
+        <dl class="r-indicadores" id="r-indicadores"></dl>
+        <div class="r-controles">
+          <div class="seletor seletor-cheio" id="r-modo" role="group" aria-label="Ordenar municípios por">
+            <button type="button" data-modo="pct">Percentual apurado</button>
+            <button type="button" data-modo="votos">Votos apurados</button>
+          </div>
+          <div class="seletor seletor-peq" id="r-estagio" role="group" aria-label="Estágio da apuração">
+            <button type="button" data-estagio="todos">Todos</button>
+            <button type="button" data-estagio="concluido">Concluídos</button>
+            <button type="button" data-estagio="andamento">Em andamento</button>
+            <button type="button" data-estagio="nao_iniciado">Não iniciados</button>
+            <button type="button" data-estagio="indisponivel" hidden>Sem informação</button>
+          </div>
+          <div class="campo campo-busca"><label for="r-busca">Buscar município</label><input type="search" id="r-busca" placeholder="Digite o nome" autocomplete="off"></div>
+        </div>
+        <p class="r-explica" id="r-explica"></p>
+        <p class="r-novo" id="r-novo" hidden><button type="button" class="link-discreto" id="r-reordenar">Classificação atualizada · reordenar</button></p>
+        <ol class="r-lista" id="r-lista" aria-describedby="r-explica"><li class="vazio">Carregando o ranking…</li></ol>
+        <button type="button" class="r-mais" id="r-mais" hidden>Mostrar mais</button>
+        <p class="nota-lateral">Votos apurados: votos válidos já totalizados pelo TSE no município (Lula + Flávio). Não é o eleitorado do município nem a projeção do resultado final.</p>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<footer class="rodape">
+  <div class="envelope">
+    <p>Fonte: resultados públicos do Tribunal Superior Eleitoral (resultados.tse.jus.br) e malhas municipais do IBGE. Site independente, sem vínculo com o TSE.</p>
+    <p>O resultado oficial é o divulgado pelo TSE. Este mapa usa só votos já totalizados; projeções ficam na página Projeções e Análises.</p>
+  </div>
+</footer>
+</body>
+</html>

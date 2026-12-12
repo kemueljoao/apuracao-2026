@@ -1,0 +1,33 @@
+# Servidor de origem do site (Caddy 2). HTTPS automático, compressão, cabeçalhos de segurança e
+# cache curto para os JSON. Coloque a Cloudflare (ou outra CDN) na frente: ela absorve o tráfego.
+# Uso: DOMINIO=apuracao.seudominio.com.br caddy run --config deploy/Caddyfile
+{$DOMINIO:localhost} {
+	root * {$RAIZ_SITE:/srv/apuracao/site}
+	encode zstd gzip
+
+	# Só leitura: qualquer outro método é recusado
+	@nao_leitura not method GET HEAD
+	respond @nao_leitura 405
+
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+
+	# Dados mudam a cada ~10 s: a CDN guarda 5 s e serve a versão anterior enquanto busca a nova
+	@dados path /data/*
+	header @dados Cache-Control "public, max-age=5, s-maxage=5, stale-while-revalidate=30, stale-if-error=600"
+
+	@estaticos path *.css *.js *.html /
+	header @estaticos Cache-Control "public, max-age=60, s-maxage=300"
+
+	# nada além do site é servido (sem listagem de diretórios, sem arquivos ocultos)
+	@ocultos path */.*
+	respond @ocultos 404
+	file_server
+}

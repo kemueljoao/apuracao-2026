@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apuração 2026 ao vivo</title>
+<meta name="description" content="Apuração oficial do 2º turno presidencial de 2026 (Lula × Flávio Bolsonaro) ao vivo, comparada com as mesmas urnas em 2018, 2022 e no 1º turno de 2026. Dados públicos do TSE.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="js/comum.js" defer></script>
+<script src="js/apuracao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra-topo">
+  <div class="envelope barra-topo-in">
+    <a class="marca" href="index.html" data-pagina="index.html">
+      <span class="marca-nome">Apuração 2026</span>
+      <span class="marca-sub">Presidente · 2º turno</span>
+    </a>
+    <nav class="nav-paginas" aria-label="Páginas do site">
+      <a href="index.html" data-pagina="index.html" aria-current="page"><span class="nav-longo">Apuração e Comparações</span><span class="nav-curto">Apuração</span></a>
+      <a href="analise.html" data-pagina="analise.html"><span class="nav-longo">Projeções e Análises</span><span class="nav-curto">Projeções</span></a>
+      <a href="mapa.html" data-pagina="mapa.html"><span class="nav-longo">Mapa Eleitoral</span><span class="nav-curto">Mapa</span></a>
+    </nav>
+    <div class="estado-wrap">
+      <span id="estado" class="pilula">Conectando</span>
+      <span id="hora" class="hora"></span>
+    </div>
+  </div>
+</header>
+
+<main class="envelope conteudo" id="conteudo">
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <!-- 1. Placar oficial: só dados do TSE -->
+  <section class="abertura" aria-labelledby="manchete">
+    <p class="sobretitulo">Resultado oficial do TSE · Presidente · 2º turno · 25/10/2026</p>
+    <h1 id="manchete" class="manchete">Carregando a apuração…</h1>
+    <p id="lede" class="lede">Os números do TSE aparecem aqui assim que as primeiras seções forem totalizadas, a partir das 17h.</p>
+
+    <div class="placar oficial" role="table" aria-label="Placar oficial por candidato">
+      <div class="placar-cab" role="row">
+        <span role="columnheader">Candidato</span>
+        <span role="columnheader" class="num">Votos</span>
+        <span role="columnheader" class="num">% dos votos válidos</span>
+      </div>
+      <div id="linhas-placar" role="rowgroup"></div>
+      <p class="placar-dif" id="placar-dif">Aguardando votos apurados.</p>
+      <div class="placar-barra">
+        <div class="barra-votos" id="barra-votos" role="img" aria-label="Votos apurados">
+          <i class="pt" id="barra-pt"></i><i class="pl" id="barra-pl"></i><span class="marca-50" aria-hidden="true"></span>
+        </div>
+        <div class="barra-legenda">
+          <span id="legenda-apuradas">0% das seções totalizadas</span>
+          <span class="meio-legenda">50%</span>
+          <span id="legenda-secoes"></span>
+        </div>
+      </div>
+      <dl class="placar-rodape">
+        <div><dt>Seções totalizadas</dt><dd id="r-secoes">—</dd></div>
+        <div><dt>Comparecimento</dt><dd id="r-comp">—</dd></div>
+        <div><dt>Brancos</dt><dd id="r-brancos">—</dd></div>
+        <div><dt>Nulos</dt><dd id="r-nulos">—</dd></div>
+      </dl>
+    </div>
+    <p class="linha-acoes">
+      <a class="link-discreto" href="analise.html" data-pagina="analise.html">Ver projeção do resultado final →</a>
+      <span class="nota-lateral" id="r-conf"></span>
+    </p>
+  </section>
+
+  <!-- 2. Comparação histórica: o diferencial -->
+  <section class="secao destaque-secao" aria-labelledby="t-comp">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Mesmas urnas, outras eleições</p>
+        <h2 id="t-comp">Comparação histórica</h2>
+      </div>
+      <div class="controle">
+        <span class="controle-rot" id="rot-cenario">Comparar com</span>
+        <div class="seletor" id="seletor-cenario" role="group" aria-labelledby="rot-cenario"></div>
+      </div>
+    </div>
+    <div id="comp-resumo" class="comp-grade" aria-live="polite"><p class="vazio">Sem municípios apurados ainda.</p></div>
+    <div class="cartao">
+      <div class="tabela-wrap"><table class="tabela" id="tabela-cenarios">
+        <caption class="sr-only">Comparação com as quatro eleições, nas mesmas urnas</caption>
+        <thead><tr>
+          <th scope="col">Eleição</th><th scope="col" class="num">PT então</th><th scope="col" class="num">Lula hoje</th>
+          <th scope="col" class="col-halter">Mudança nas mesmas urnas</th><th scope="col" class="num">Variação</th>
+          <th scope="col" class="num col-saldo">Mudança na vantagem</th><th scope="col">Base</th>
+        </tr></thead>
+        <tbody><tr><td colspan="7" class="vazio">Sem municípios apurados ainda.</td></tr></tbody>
+      </table></div>
+    </div>
+    <ul class="glossario">
+      <li><span class="etiqueta exato">exata</span> municípios 100% apurados, comparados com o total do mesmo município no cenário. Compara o município inteiro, não seção por seção: as seções podem mudar de uma eleição para outra.</li>
+      <li><span class="etiqueta">estimada</span> municípios parciais: o TSE ainda não informa quais seções chegaram, então o histórico é proporcional ao eleitorado apurado.</li>
+      <li><span class="etiqueta indisp">indisponível</span> sem urnas correspondentes no cenário (por exemplo, cidade nova no exterior).</li>
+    </ul>
+  </section>
+
+  <!-- 3. Território: Brasil → Região → Estado → Município → Zona → Seção -->
+  <section class="secao" aria-labelledby="t-terr">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Por território</p>
+        <h2 id="t-terr">Do Brasil à seção eleitoral</h2>
+      </div>
+      <span class="nota-lateral" id="terr-cenario"></span>
+    </div>
+    <nav class="trilha" id="trilha" aria-label="Nível selecionado"></nav>
+    <div class="filtros">
+      <div class="campo"><label for="sel-reg">Região</label><select id="sel-reg"><option value="">Brasil</option></select></div>
+      <div class="campo"><label for="sel-uf">Estado</label><select id="sel-uf"><option value="">Todos</option></select></div>
+      <div class="campo"><label for="sel-mun">Município</label><select id="sel-mun" disabled><option value="">Escolha um estado</option></select></div>
+      <div class="campo"><label for="sel-zona">Zona eleitoral</label><select id="sel-zona" disabled><option value="">—</option></select></div>
+      <div class="campo"><label for="sel-secao">Seção</label><select id="sel-secao" disabled><option value="">—</option></select></div>
+    </div>
+    <div class="cartao detalhe-terr" id="detalhe-terr" aria-live="polite"><p class="vazio">Carregando…</p></div>
+
+    <div class="estados">
+      <div class="cartao mapa-cartao">
+        <div class="mapa" id="mapa" aria-label="Mapa dos estados: variação em relação ao cenário escolhido"></div>
+        <div class="escala-div" aria-hidden="true">
+          <span class="pl-t">PL avança</span><span class="grad-div"></span><span class="pt-t">PT avança</span>
+        </div>
+        <p class="nota-mapa">Cor: variação de Lula em p.p. sobre o PT no cenário escolhido, nas mesmas urnas (−8 a +8). Cinza: sem dado. Linha na base: seções apuradas.</p>
+      </div>
+      <div class="cartao tabela-wrap rolavel">
+        <table class="tabela" id="tabela-uf">
+          <caption class="sr-only">Estados: resultado oficial e comparação histórica</caption>
+          <thead><tr><th scope="col">Estado</th><th scope="col">Apurado</th><th scope="col" class="num">Lula hoje</th><th scope="col" class="num">PT então</th><th scope="col" class="num">Δ p.p.</th><th scope="col">Comparação</th></tr></thead>
+          <tbody><tr><td colspan="6" class="vazio">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Municípios do estado escolhido -->
+  <section class="secao" aria-labelledby="t-mun">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo" id="mun-sobretitulo">Por município</p>
+        <h2 id="t-mun">Municípios</h2>
+      </div>
+      <span class="nota-lateral" id="mun-atualizado"></span>
+    </div>
+    <div class="filtros">
+      <div class="campo campo-busca"><label for="busca-mun">Buscar município</label><input type="search" id="busca-mun" placeholder="Digite o nome" autocomplete="off"></div>
+      <div class="campo"><label for="ordem-mun">Ordenar por</label>
+        <select id="ordem-mun">
+          <option value="votos">Mais votos apurados</option>
+          <option value="progresso">Percentual apurado</option>
+          <option value="delta">Maior variação</option>
+          <option value="nome">Nome</option>
+        </select>
+      </div>
+      <div class="campo"><label for="estagio-mun">Apuração</label>
+        <select id="estagio-mun">
+          <option value="todos" data-rotulo="Todos">Todos</option>
+          <option value="concluido" data-rotulo="100% apurados">100% apurados</option>
+          <option value="andamento" data-rotulo="Parcialmente apurados">Parcialmente apurados</option>
+          <option value="nao_iniciado" data-rotulo="0% apurados">0% apurados</option>
+          <option value="indisponivel" data-rotulo="Sem informação" hidden>Sem informação</option>
+        </select>
+      </div>
+      <a class="link-discreto link-mapa" href="mapa.html" data-pagina="mapa.html">Ver o ranking no mapa eleitoral →</a>
+    </div>
+    <div class="cartao tabela-wrap rolavel">
+      <table class="tabela" id="tabela-mun">
+        <caption class="sr-only">Municípios do estado escolhido</caption>
+        <thead><tr><th scope="col">Município</th><th scope="col">Seções</th><th scope="col" class="num">Lula</th><th scope="col" class="num">Flávio</th><th scope="col" class="num">Lula %</th><th scope="col" class="num">PT então</th><th scope="col" class="num">Δ p.p.</th><th scope="col">Comparação</th></tr></thead>
+        <tbody><tr><td colspan="8" class="vazio">Escolha um estado acima ou no mapa.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Urna por urna (boletins publicados pelo TSE depois da totalização) -->
+  <section class="secao" aria-labelledby="t-urnas">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo" id="urnas-rotulo">Comparação exata, seção por seção</p>
+        <h2 id="t-urnas">Urna por urna</h2>
+      </div>
+    </div>
+    <p class="texto" id="urnas-nota">Os boletins de cada urna do 2º turno ainda não foram publicados pelo TSE. No 1º turno de 2026 eles saíram em lote, por estado, entre 21h e o meio-dia seguinte. Esta seção se preenche sozinha quando chegarem. Até lá, zonas e seções não têm resultado ao vivo.</p>
+    <div class="urnas-grade" id="urnas-resumo"></div>
+    <div class="cartao oculto" id="urnas-detalhe">
+      <div class="det-cab"><h3 id="urnas-det-titulo">Município</h3><span class="nota-lateral">Boletins de urna do TSE · Δ = Lula hoje − PT no cenário, mesmas seções</span></div>
+      <div class="urnas-tabs">
+        <div class="tabela-wrap rolavel"><table class="tabela" id="tabela-zonas"><caption class="sr-only">Zonas eleitorais</caption><thead><tr><th scope="col">Zona</th><th scope="col" class="num">Seções</th><th scope="col" class="num">Lula</th><th scope="col" class="num">Flávio</th><th scope="col" class="num">Δ p.p.</th></tr></thead><tbody></tbody></table></div>
+        <div class="tabela-wrap rolavel"><table class="tabela" id="tabela-locais"><caption class="sr-only">Locais de votação</caption><thead><tr><th scope="col">Local de votação</th><th scope="col" class="num">Zona</th><th scope="col" class="num">Seções</th><th scope="col" class="num">Lula %</th><th scope="col" class="num">Δ p.p.</th></tr></thead><tbody></tbody></table></div>
+        <div class="tabela-wrap rolavel"><table class="tabela" id="tabela-secoes"><caption class="sr-only">Seções eleitorais</caption><thead><tr><th scope="col">Seção</th><th scope="col" class="num">Zona</th><th scope="col" class="num">Lula</th><th scope="col" class="num">Flávio</th><th scope="col" class="num">Comparecimento</th><th scope="col" class="num">Δ p.p.</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cartao chamada" aria-labelledby="t-chamada">
+    <div>
+      <p class="sobretitulo">Projeções e análises</p>
+      <h2 id="t-chamada">O que os votos apurados indicam para o resultado final?</h2>
+      <p class="texto">A projeção estatística, a chance de vitória, os votos que faltam e a metodologia ficam numa página separada, para não misturar estimativa com resultado oficial.</p>
+    </div>
+    <a class="botao" href="analise.html" data-pagina="analise.html">Ver projeções e análises</a>
+  </aside>
+</main>
+
+<footer class="rodape">
+  <div class="envelope">
+    <p>Fonte: resultados públicos do Tribunal Superior Eleitoral (resultados.tse.jus.br) e Portal de Dados Abertos do TSE. Site independente, sem vínculo com o TSE.</p>
+    <p>O resultado oficial é o divulgado pelo TSE. Projeções ficam na página Projeções e Análises.</p>
+  </div>
+</footer>
+</body>
+</html>

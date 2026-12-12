@@ -1,0 +1,22 @@
+.venv/
+data/raw/
+data/archive/
+logs/
+demo/
+demo_artefato/
+site/data/urnas/*
+!site/data/urnas/resumo.json
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.env
+
+# dados processados (62 MB): recriados por python -m eleicao.prep.build
+data/proc/
+# pacotes, ferramentas locais e rascunhos
+*.zip
+.claude/
+AVALIACAO.md
+# estado da coleta ao vivo (o resto de site/data é o resultado final, publicado no repositório)
+site/data/status.json

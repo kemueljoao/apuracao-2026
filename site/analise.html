@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projeções da apuração 2026</title>
+<meta name="description" content="Projeção estatística ao vivo do 2º turno presidencial de 2026: resultado final estimado, chance de vitória, votos que faltam, projeções por região e estado e a metodologia do modelo.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="js/comum.js" defer></script>
+<script src="js/analise.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra-topo">
+  <div class="envelope barra-topo-in">
+    <a class="marca" href="index.html" data-pagina="index.html">
+      <span class="marca-nome">Apuração 2026</span>
+      <span class="marca-sub">Presidente · 2º turno</span>
+    </a>
+    <nav class="nav-paginas" aria-label="Páginas do site">
+      <a href="index.html" data-pagina="index.html"><span class="nav-longo">Apuração e Comparações</span><span class="nav-curto">Apuração</span></a>
+      <a href="analise.html" data-pagina="analise.html" aria-current="page"><span class="nav-longo">Projeções e Análises</span><span class="nav-curto">Projeções</span></a>
+      <a href="mapa.html" data-pagina="mapa.html"><span class="nav-longo">Mapa Eleitoral</span><span class="nav-curto">Mapa</span></a>
+    </nav>
+    <div class="estado-wrap">
+      <span id="estado" class="pilula">Conectando</span>
+      <span id="hora" class="hora"></span>
+    </div>
+  </div>
+</header>
+
+<main class="envelope conteudo" id="conteudo">
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <!-- 1. Projeção nacional -->
+  <section class="abertura" aria-labelledby="manchete">
+    <p class="sobretitulo">Projeção estatística · não é resultado oficial</p>
+    <h1 id="manchete" class="manchete">Carregando a projeção…</h1>
+    <p id="lede" class="lede">A projeção aparece quando os primeiros municípios forem totalizados pelo TSE.</p>
+
+    <div class="placar proj" role="table" aria-label="Projeção do resultado final por candidato">
+      <div class="placar-cab" role="row">
+        <span role="columnheader">Candidato</span>
+        <span role="columnheader">Resultado final projetado <small>faixas de 80% e 95%</small></span>
+        <span role="columnheader" class="num">Votos finais estimados</span>
+        <span role="columnheader" class="num">Chance de vitória</span>
+      </div>
+      <div id="linhas-proj" role="rowgroup"></div>
+      <dl class="placar-rodape">
+        <div><dt>Vantagem projetada</dt><dd id="p-margem">—</dd><dd class="metrica-sub" id="p-margem-ic"></dd></div>
+        <div><dt>Seções apuradas</dt><dd id="p-secoes">—</dd></div>
+        <div><dt>Votos válidos que faltam</dt><dd id="p-falta">—</dd><dd class="metrica-sub" id="p-falta-ic"></dd></div>
+        <div><dt>Situação da projeção</dt><dd id="p-status">—</dd></div>
+      </dl>
+    </div>
+    <p class="linha-acoes"><a class="link-discreto" href="index.html" data-pagina="index.html">← Ver o placar oficial e as comparações</a></p>
+  </section>
+
+  <!-- 2. Evolução -->
+  <section class="secao" aria-labelledby="t-noite">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Ao longo da apuração</p>
+        <h2 id="t-noite">Placar oficial e projeção</h2>
+      </div>
+      <ul class="legenda" aria-label="Legenda">
+        <li><i class="k-proj"></i>Projeção de <span class="nome-pt">Lula</span></li>
+        <li><i class="k-banda"></i>Intervalos de 80% e 95%</li>
+        <li><i class="k-placar"></i>Placar oficial no momento</li>
+      </ul>
+    </div>
+    <figure class="cartao figura">
+      <div class="grafico" id="grafico-noite" role="img" aria-label="Projeção e placar ao longo da apuração"></div>
+      <figcaption>Eixo horizontal: seções apuradas, em escala de raiz quadrada. Acima de 50%, Lula vence.</figcaption>
+    </figure>
+    <div class="explica" id="explica-lideranca">
+      <h3>Por que o placar e a projeção podem apontar líderes diferentes?</h3>
+      <p>O placar soma só as seções já totalizadas, e elas não chegam em ordem aleatória: cidades pequenas, o centro das capitais e alguns estados costumam aparecer antes. A projeção compara o que já chegou com o voto das mesmas urnas no 1º turno e estima as seções que faltam a partir do histórico de cada município. Por isso ela costuma se estabilizar muito antes do placar.</p>
+      <p id="explica-agora" class="nota-lateral"></p>
+    </div>
+  </section>
+
+  <!-- 3. Votos restantes -->
+  <section class="secao" aria-labelledby="t-falta">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Votos restantes</p>
+        <h2 id="t-falta">O que cada candidato precisa nos votos que faltam</h2>
+      </div>
+    </div>
+    <p class="texto" id="falta-resumo">Disponível depois das primeiras seções totalizadas.</p>
+    <div class="cartao tabela-wrap">
+      <table class="tabela" id="tabela-restantes">
+        <caption class="sr-only">Votos apurados, necessidade aritmética e estimativa do modelo nos votos restantes</caption>
+        <thead><tr>
+          <th scope="col">Candidato</th><th scope="col" class="num">Votos apurados</th>
+          <th scope="col" class="num">Precisa nos restantes <small>condição aritmética</small></th>
+          <th scope="col" class="num">Modelo espera <small>estimativa, 80%</small></th>
+          <th scope="col">Leitura</th>
+        </tr></thead>
+        <tbody><tr><td colspan="5" class="vazio">Aguardando votos apurados.</td></tr></tbody>
+      </table>
+    </div>
+    <ul class="glossario">
+      <li><span class="etiqueta">aritmética</span> quanto cada um precisaria dos votos válidos restantes para terminar na frente, se faltarem os votos estimados. É uma conta, não uma previsão.</li>
+      <li><span class="etiqueta proj">estimativa</span> quanto o modelo espera que cada um tenha nesses votos, a partir do voto das mesmas urnas no 1º turno.</li>
+      <li>Votos restantes não são seções restantes: o modelo estima quantos eleitores ainda vão aparecer em cada seção que falta.</li>
+    </ul>
+  </section>
+
+  <!-- 4. Projeções territoriais -->
+  <section class="secao" aria-labelledby="t-terr">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Por território</p>
+        <h2 id="t-terr">Projeções por região, estado e município</h2>
+      </div>
+      <div class="seletor" id="nivel-terr" role="group" aria-label="Nível territorial">
+        <button type="button" data-nivel="brasil" aria-pressed="false">Brasil</button>
+        <button type="button" data-nivel="regioes" aria-pressed="false">Regiões</button>
+        <button type="button" data-nivel="estados" aria-pressed="true">Estados</button>
+        <button type="button" data-nivel="municipios" aria-pressed="false">Municípios</button>
+      </div>
+    </div>
+    <div class="filtros">
+      <div class="campo"><label for="sel-reg">Região</label><select id="sel-reg"><option value="">Brasil</option></select></div>
+      <div class="campo"><label for="sel-uf">Estado</label><select id="sel-uf"><option value="">Todos</option></select></div>
+    </div>
+    <div class="cartao tabela-wrap rolavel">
+      <table class="tabela" id="tabela-proj-terr">
+        <caption class="sr-only">Projeções territoriais</caption>
+        <thead><tr><th scope="col">Local</th><th scope="col">Apurado</th><th scope="col" class="num">Lula agora</th><th scope="col">Projeção de Lula</th><th scope="col" class="num">Faixa de 95%</th><th scope="col" class="num">Favorito</th></tr></thead>
+        <tbody><tr><td colspan="6" class="vazio">Carregando…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="nota-lateral" id="nota-terr">Regiões, estados e Brasil vêm das mesmas simulações, então são coerentes entre si.</p>
+  </section>
+
+  <!-- 5. Insights -->
+  <section class="secao" aria-labelledby="t-ins">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Gerados a cada atualização</p>
+        <h2 id="t-ins">Destaques e análises</h2>
+      </div>
+      <ul class="legenda" aria-label="Tipos de destaque">
+        <li><span class="etiqueta exato">descritivo · exato</span></li>
+        <li><span class="etiqueta">descritivo · estimado</span></li>
+        <li><span class="etiqueta proj">projeção</span></li>
+      </ul>
+    </div>
+    <ul class="destaques" id="insights"><li class="vazio">Os destaques aparecem quando houver municípios apurados suficientes.</li></ul>
+  </section>
+
+  <!-- 6. Transferências -->
+  <section class="secao" aria-labelledby="t-transf">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Estimativa ecológica</p>
+        <h2 id="t-transf">Padrões estimados de transferência de votos</h2>
+      </div>
+      <ul class="legenda" aria-label="Legenda">
+        <li><i class="k-pt"></i><span class="nome-pt">Lula</span></li>
+        <li><i class="k-pl"></i><span class="nome-pl">Flávio</span></li>
+        <li><i class="k-outro"></i>Nenhum dos dois</li>
+      </ul>
+    </div>
+    <p class="texto">Regressão sobre os municípios 100% apurados: relaciona o voto de cada grupo do 1º turno com o voto de hoje nos mesmos municípios. São relações agregadas entre lugares, não o comportamento de eleitores individuais: não permitem dizer como alguém específico votou.</p>
+    <div class="cartao transf" id="transf"><p class="vazio">Disponível depois de 300 municípios completos.</p></div>
+  </section>
+
+  <!-- 7. Metodologia -->
+  <section class="secao" aria-labelledby="t-metodo">
+    <div class="secao-cab">
+      <div>
+        <p class="sobretitulo">Metodologia e validação</p>
+        <h2 id="t-metodo">Como a projeção funciona</h2>
+      </div>
+    </div>
+    <div class="metodo">
+      <div class="metodo-texto">
+        <ol class="passos">
+          <li><strong>Base por urna.</strong> Cada uma das ~500 mil seções tem seu histórico: 1º turno de 2026, 2º turno de 2022, 1º turno de 2022 e 2º turno de 2018, com totais conferidos com os números oficiais.</li>
+          <li><strong>Desvio, não placar.</strong> Para cada município apurado, o modelo mede quanto Lula ganhou ou perdeu em relação ao 1º turno nas mesmas urnas, e quanto o comparecimento mudou.</li>
+          <li><strong>Hierarquia geográfica.</strong> Esses desvios alimentam um modelo bayesiano (município, estado, região, país) que explica a variação pelos votos dos outros candidatos do 1º turno e pelo tamanho da cidade.</li>
+          <li><strong>Municípios parciais.</strong> O TSE não informa quais seções de um município já chegaram. A ordem de chegada das mesmas seções no 1º turno indica quais devem ser, e a incerteza restante é tratada como amostragem por zonas eleitorais.</li>
+          <li><strong>Simulação.</strong> A cada atualização, 4 mil simulações de Monte Carlo completam as urnas que faltam. A chance de vitória é a fração das simulações em que cada candidato termina na frente.</li>
+        </ol>
+        <details class="tecnico">
+          <summary>Detalhes técnicos e limitações</summary>
+          <ul>
+            <li>Fatia de Lula em logit e comparecimento em log, ambos como desvio do 1º turno do mesmo município; efeitos aleatórios de região e estado estimados por EM; exterior isolado para não influenciar o país.</li>
+            <li>Incerteza: parâmetros sorteados de uma t multivariada (ν = 5), erros sistemáticos nacional e por estado, e cautela extra no começo da noite.</li>
+            <li>A projeção só aparece a partir de 1% das seções; até 5% ela é marcada como preliminar.</li>
+            <li>Calibrado e testado em duas eleições (2018 e 2022). Uma noite com ordem de chegada muito diferente aumenta o erro; os intervalos foram deixados levemente conservadores por isso.</li>
+            <li>As projeções municipais mostram média e desvio-padrão das simulações, não intervalos de confiança.</li>
+          </ul>
+        </details>
+      </div>
+      <figure class="cartao figura">
+        <p class="sobretitulo">Teste: a noite de 30/10/2022, urna por urna</p>
+        <div class="grafico" id="grafico-backtest" role="img" aria-label="Desempenho do modelo na apuração de 2022"></div>
+        <dl class="kpis" id="kpis-backtest"></dl>
+        <figcaption>A apuração real do 2º turno de 2022 reproduzida na ordem em que cada boletim chegou ao TSE. O modelo só vê o que estava publicado em cada momento.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="envelope">
+    <p>Projeções são estimativas estatísticas com incerteza declarada. O resultado oficial é o divulgado pelo TSE.</p>
+    <p>Fonte: resultados públicos do Tribunal Superior Eleitoral e Portal de Dados Abertos do TSE. Site independente, sem vínculo com o TSE.</p>
+  </div>
+</footer>
+</body>
+</html>

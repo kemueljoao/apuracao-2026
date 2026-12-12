@@ -1,0 +1,179 @@
+<title>A virada de Lula em 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Relatório editorial de uma coluna (68ch) com figuras que se alargam até 960px; cores só para os dois lados */
+:root {
+  --papel: #f5f6f8; --folha: #ffffff; --tinta: #14181e; --tinta-2: #4a5361; --tinta-3: #6d7685; --linha: #e1e4e9;
+  --pt: #c8102e; --pl: #1d4f91; --neutro: #cfd4dc; --alerta: #b45309;
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papel: #0d1116; --folha: #151b22; --tinta: #e8ecf1; --tinta-2: #a9b2bf; --tinta-3: #808a98; --linha: #26303b;
+  --pt: #ff5a6b; --pl: #6aa4ff; --neutro: #3a4450; --alerta: #f59e0b; color-scheme: dark } }
+:root[data-theme="dark"] { --papel: #0d1116; --folha: #151b22; --tinta: #e8ecf1; --tinta-2: #a9b2bf; --tinta-3: #808a98; --linha: #26303b;
+  --pt: #ff5a6b; --pl: #6aa4ff; --neutro: #3a4450; --alerta: #f59e0b; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--papel); color: var(--tinta); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+main { max-width: 960px; margin: 0 auto; padding-block: 48px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+section, header { display: grid; gap: 16px; min-width: 0; }
+.texto > p, .texto > ul, header p { max-width: 68ch; }
+h1, h2 { font-family: var(--serif); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; max-width: 20ch; }
+h2 { font-size: 1.6rem; line-height: 1.2; }
+p, ul { margin: 0; }
+ul { padding-left: 1.2em; display: grid; gap: 6px; }
+.olho { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-3); }
+.lede { font-size: 1.2rem; color: var(--tinta-2); }
+.pt-t { color: var(--pt); font-weight: 600; } .pl-t { color: var(--pl); font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.forte { font-weight: 700; }
+.nota { font-size: 0.875rem; color: var(--tinta-3); max-width: 75ch; }
+.placar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.placar div { background: var(--folha); padding: 16px 20px; display: grid; gap: 2px; }
+.placar dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); }
+.placar dd { margin: 0; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.placar dd b { font-family: var(--serif); font-size: 1.6rem; }
+.figura { background: var(--folha); border: 1px solid var(--linha); border-radius: 8px; padding: 24px; display: grid; gap: 14px; min-width: 0; }
+.figura h3 { margin: 0; font-size: 1rem; }
+.conta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.conta div { border-top: 2px solid var(--linha); padding-top: 8px; display: grid; }
+.conta small { color: var(--tinta-3); font-size: 0.8rem; }
+.conta b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.conta .total { border-top-color: var(--tinta); }
+.pilha { position: relative; display: flex; height: 36px; border-radius: 6px; overflow: hidden; background: var(--neutro); }
+.pilha span { display: flex; align-items: center; padding: 0 10px; color: #fff; font-weight: 600; font-size: 0.85rem; white-space: nowrap; overflow: hidden; }
+.pilha .pt { background: var(--pt); } .pilha .pl { background: var(--pl); } .pilha .ou { background: var(--neutro); }
+.pilha .limiar { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--tinta); }
+.pilha.fina { height: 12px; border-radius: 3px; min-width: 120px; }
+.legenda-pilha { font-size: 0.85rem; color: var(--tinta-2); }
+.rolavel { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: middle; }
+thead th { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+thead th.num { text-align: right; }
+tbody th { font-weight: 600; white-space: nowrap; }
+tbody th small, td small { display: block; font-weight: 400; color: var(--tinta-3); font-size: 0.75rem; }
+tr.incerto { color: var(--tinta-3); }
+td.alta { color: var(--alerta); font-weight: 700; }
+.pares { display: grid; gap: 12px; }
+.par { display: grid; grid-template-columns: 170px minmax(0, 1fr) 90px; gap: 12px; align-items: center; }
+.par-nome { display: grid; } .par-nome small { color: var(--tinta-3); font-size: 0.8rem; }
+.par-barras { display: grid; gap: 3px; }
+.par-barras .b { height: 18px; border-radius: 3px; position: relative; min-width: 2px; }
+.par-barras .b span { position: absolute; left: calc(100% + 6px); top: 0; font-size: 0.78rem; line-height: 18px; white-space: nowrap; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.b.pt { background: var(--pt); } .b.pl { background: var(--pl); }
+.par-saldo { font-weight: 700; }
+.porte { display: grid; grid-template-columns: 180px minmax(0, 1fr) 90px; gap: 12px; align-items: center; }
+.porte-nome { display: grid; } .porte-nome small { color: var(--tinta-3); font-size: 0.8rem; }
+.porte-barra { height: 14px; background: var(--neutro); border-radius: 3px; overflow: hidden; } .porte-barra i { display: block; height: 100%; background: var(--pt); }
+.dois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.chave { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; color: var(--tinta-2); }
+.chave i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .conta, .dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .par, .porte { grid-template-columns: minmax(0, 1fr) 80px; }
+  .par-barras, .porte-barra { grid-column: 1 / -1; grid-row: 2; }
+  .par-barras .b span { display: none; }
+  .figura { padding: 16px; }
+}
+@media (max-width: 480px) { .dois, .placar { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<main>
+<header>
+  <p class="olho">Eleição presidencial 2026 · resultado final do TSE</p>
+  <h1>Como Lula saiu atrás no 1º turno e venceu o 2º</h1>
+  <p class="lede">Lula terminou o 1º turno {{DEF1}} de votos atrás de Flávio Bolsonaro e venceu o 2º turno por {{VANT2}}. A virada de {{SWING}} de votos veio de três fontes: os eleitores dos outros candidatos, quem tinha votado branco ou nulo e quem não tinha ido votar. Lula ficou com {{PARTE_L}} desses votos novos.</p>
+  <dl class="placar">
+    <div><dt>1º turno · 4 de outubro</dt><dd><span class="pt-t">Lula {{L1}}</span> · <span class="pl-t">Flávio {{F1}}</span></dd><dd>Lula com <b>{{PCT1}}</b> dos votos dos dois</dd></div>
+    <div><dt>2º turno · 25 de outubro</dt><dd><span class="pt-t">Lula {{L2}}</span> · <span class="pl-t">Flávio {{F2}}</span></dd><dd>Lula com <b>{{PCT2}}</b> dos votos válidos</dd></div>
+  </dl>
+</header>
+
+<section class="texto">
+  <h2>A conta da virada</h2>
+  <p>Do 1º para o 2º turno entraram {{POOL}} de votos válidos que não eram de Lula nem de Flávio. Para passar à frente, Lula precisava de {{PRECISA}} deles. Ficou com {{PARTE_L}}: ganhou {{DL}} de votos, contra {{DF}} de Flávio.</p>
+  <div class="figura">
+    <div class="conta">
+      <div><small>Votos dos outros candidatos no 1º turno</small><b>{{TERC}}</b></div>
+      <div><small>Menos brancos e nulos ({{BN1}} → {{BN2}})</small><b>{{DBN}}</b></div>
+      <div><small>Mais eleitores votando</small><b>{{DCOMP}}</b></div>
+      <div class="total"><small>Votos válidos novos</small><b>{{POOL}}</b></div>
+    </div>
+    {{BARRA_POOL}}
+  </div>
+</section>
+
+<section class="texto">
+  <h2>Para onde foram os eleitores dos outros candidatos</h2>
+  <p>O TSE não diz como cada eleitor votou. A estimativa abaixo compara, em todos os municípios, os votos de cada candidato no 1º turno com os votos de Lula e Flávio no 2º. Ela mostra tendências entre lugares, não o voto de pessoas, e as faixas indicam a margem da estimativa.</p>
+  <div class="figura">
+    <div class="chave"><span><i style="background:var(--pt)"></i>foi para Lula</span><span><i style="background:var(--pl)"></i>foi para Flávio</span><span><i style="background:var(--neutro)"></i>branco, nulo ou não votou</span></div>
+    <div class="rolavel"><table>
+      <thead><tr><th scope="col">Voto no 1º turno</th><th scope="col"></th><th scope="col" class="num">Lula</th><th scope="col" class="num">Flávio</th><th scope="col" class="num">Outro</th></tr></thead>
+      <tbody>{{TRANSF}}</tbody>
+    </table></div>
+    <p class="nota">Estimativa por regressão ecológica entre os 5.570 municípios, ponderada pelo eleitorado e com faixas de 90% por reamostragem. O voto de Augusto Cury é o menos claro: a estimativa varia demais para dizer para onde foi.</p>
+  </div>
+  <p>Os sinais mais firmes: quem votou branco ou nulo no 1º turno e decidiu escolher um lado foi sobretudo para Lula, e os eleitores de Renan Santos se dividiram quase ao meio, com leve vantagem para Lula. Caiado e Zema transferiram mais para Flávio, mas não o bastante. Nos municípios em que os outros candidatos foram mais fortes, Lula também cresceu mais (correlação de {{R_TERC}} entre o voto nos terceiros e o ganho de Lula; {{R_RENAN}} só com Renan).</p>
+</section>
+
+<section class="texto">
+  <h2>Mais gente votou, nos redutos dos dois</h2>
+  <p>A abstenção caiu de {{ABS1}} para {{ABS2}}. A queda foi praticamente igual onde Lula venceu o 1º turno ({{LV_DABS}}) e onde Flávio venceu ({{FV_DABS}}). Ou seja, Lula não ganhou por levar mais eleitores dele às urnas. Ganhou porque cresceu também no território do adversário: nos municípios em que Flávio venceu o 1º turno, Lula somou {{FV_DL}} de votos e Flávio, {{FV_DF}}. Onde Lula já tinha vencido, foram {{LV_DL}} para ele e {{LV_DF}} para Flávio.</p>
+  <p>A exceção foi o Norte. Lá a abstenção subiu, principalmente no Amapá, em Roraima e no Acre, e Flávio terminou com menos votos do que no 1º turno em {{QUEDAS}}. A correlação entre a mudança da abstenção e o ganho de Lula em cada município é quase nula ({{R_ABS}}), o que reforça que a virada veio da troca de votos, não do comparecimento.</p>
+</section>
+
+<section class="texto">
+  <h2>Onde cada um cresceu</h2>
+  <p>Lula aumentou sua parte dos votos em todos os 27 estados. Sudeste e Nordeste responderam por {{SE_NE}} do saldo da virada; só o estado de São Paulo deu {{SP_M}} de saldo a Lula.</p>
+  <div class="figura">
+    <h3>Votos ganhos do 1º para o 2º turno, por região</h3>
+    <div class="chave"><span><i style="background:var(--pt)"></i>Lula</span><span><i style="background:var(--pl)"></i>Flávio</span><span>À direita: saldo para Lula</span></div>
+    <div class="pares">{{REGIOES}}</div>
+  </div>
+  <div class="figura">
+    <h3>Estados, do maior para o menor saldo de Lula</h3>
+    <div class="rolavel"><table>
+      <thead><tr><th scope="col">Estado</th><th scope="col" class="num">Lula 1º</th><th scope="col" class="num">Lula 2º</th><th scope="col" class="num">Variação</th><th scope="col" class="num">+ Lula</th><th scope="col" class="num">+ Flávio</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Abst. 1º</th><th scope="col" class="num">Abst. 2º</th><th scope="col" class="num">Mudança</th></tr></thead>
+      <tbody>{{ESTADOS}}</tbody>
+    </table></div>
+    <p class="nota">Percentuais de Lula sobre os votos dos dois candidatos. Em laranja, estados onde a abstenção subiu.</p>
+  </div>
+</section>
+
+<section class="texto">
+  <h2>As cidades grandes decidiram</h2>
+  <p>Lula ganhou mais terreno nas cidades médias e grandes do que nas pequenas. Ele virou {{VIR_L}} municípios que tinha perdido no 1º turno, onde vivem {{VIR_LE}} de eleitores, entre eles a cidade do Rio de Janeiro. Flávio virou {{VIR_F}}, todos pequenos.</p>
+  <div class="figura">
+    <h3>Ganho de Lula na parte dos votos, pelo tamanho do município</h3>
+    {{PORTE}}
+  </div>
+  <div class="dois">
+    <div class="figura">
+      <h3>Maiores saldos para Lula</h3>
+      <div class="rolavel"><table><thead><tr><th scope="col">Município</th><th scope="col" class="num">1º</th><th scope="col" class="num">2º</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Abst.</th></tr></thead><tbody>{{CID_GANHO}}</tbody></table></div>
+    </div>
+    <div class="figura">
+      <h3>Maiores municípios que viraram para Lula</h3>
+      <div class="rolavel"><table><thead><tr><th scope="col">Município</th><th scope="col" class="num">1º</th><th scope="col" class="num">2º</th><th scope="col" class="num">Saldo</th><th scope="col" class="num">Abst.</th></tr></thead><tbody>{{CID_VIRADAS}}</tbody></table></div>
+    </div>
+  </div>
+  <p class="nota">1º e 2º: parte de Lula nos votos dos dois candidatos. Abst.: mudança da abstenção em pontos percentuais.</p>
+</section>
+
+<section class="texto">
+  <h2>Em resumo</h2>
+  <ul>
+    <li>Lula precisava de {{PRECISA}} dos {{POOL}} de votos válidos novos e ficou com {{PARTE_L}}.</li>
+    <li>Os votos que trocaram de lugar pesaram mais que a abstenção: ela caiu quase igual nos redutos dos dois.</li>
+    <li>Lula cresceu dentro do território de Flávio, sobretudo nas cidades grandes do Sudeste.</li>
+    <li>Onde a abstenção subiu, no Norte, quem perdeu votos foi Flávio.</li>
+  </ul>
+  <p class="nota">Fontes: arquivos oficiais de resultado do TSE por município (2º turno, versão final de 25/10/2026) e boletins por seção do 1º turno de 2026. Abstenção do 1º turno pelo eleitorado apto de cada seção. Exterior incluído nos totais nacionais e fora das análises por região e município.</p>
+</section>
+</main>
