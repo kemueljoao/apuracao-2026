@@ -20,3 +20,6 @@ data/proc/
 AVALIACAO.md
 # estado da coleta ao vivo (o resto de site/data é o resultado final, publicado no repositório)
 site/data/status.json
+
+# pacote montado para o GitHub Pages
+_site/

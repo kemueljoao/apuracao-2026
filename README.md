@@ -5,6 +5,8 @@ Bolsonaro) a partir da API pública do TSE. Ele mostrava o placar oficial, compa
 **mesmas urnas** em quatro eleições (1º turno 2026, 2º turno 2022, 1º turno 2022 e 2º turno 2018) e
 projetava o resultado final com um modelo estatístico atualizado a cada leva de urnas.
 
+**Site com o resultado final:** https://kemueljoao.github.io/apuracao-2026/ · **Relatório da virada:** https://kemueljoao.github.io/apuracao-2026/relatorios/virada-lula-2026.html
+
 ![Página inicial com o resultado final](docs/img/apuracao.png)
 
 ## O resultado da noite (25/10/2026)
@@ -23,7 +25,7 @@ projetava o resultado final com um modelo estatístico atualizado a cada leva de
   (20h28), quase uma hora e meia depois.
 - A faixa de 95% da projeção conteve o resultado final em todos os momentos da tabela.
 
-Depois da apuração, [`relatorios/virada-lula-2026.html`](relatorios/virada-lula-2026.html) explica a
+Depois da apuração, o [relatório da virada](https://kemueljoao.github.io/apuracao-2026/relatorios/virada-lula-2026.html) ([código-fonte](relatorios/virada-lula-2026.html)) explica a
 virada com os dados finais: dos 14,1 milhões de votos válidos que entraram no 2º turno (eleitores de outros
 candidatos, menos brancos e nulos e mais comparecimento), 73,6% foram para o candidato que terminou o 1º
 turno atrás. As contas estão em `relatorios/analise/`.
@@ -34,7 +36,11 @@ turno atrás. As contas estão em `relatorios/analise/`.
 
 ## Ver o site com o resultado final
 
-O repositório já traz os arquivos do resultado final em `site/data/`. Basta servir a pasta:
+O site está publicado em https://kemueljoao.github.io/apuracao-2026/. O GitHub Pages o atualiza sozinho
+(`.github/workflows/pages.yml`) sempre que algo em `site/` muda na `main`.
+
+Para rodar no seu computador: o repositório já traz os arquivos do resultado final em `site/data/`. Basta
+servir a pasta:
 
 ```bash
 python3 -m http.server 8000 --directory site

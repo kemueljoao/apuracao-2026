@@ -285,7 +285,9 @@ const Apuracao = (() => {
   async function atualizar() {
     const meu = ++seq;
     try {
-      const [r, s] = await Promise.all([getJSON("data/resumo.json"), getJSON("data/status.json").catch(() => null)]);
+      const r = await getJSON("data/resumo.json");
+      // O status do coletor só serve para o aviso de atraso, que não vale para o resultado final.
+      const s = (r?.pct_secoes || 0) >= 0.9999 ? null : await getJSON("data/status.json").catch(() => null);
       if (meu !== seq) return;  // uma atualização mais nova já chegou
       if (!r || typeof r !== "object" || !r.projecao || !r.eleicao) throw new Error("resumo inválido");
       st.resumo = r; st.status = s; st.falhas = 0; st.carregado = true;
@@ -302,7 +304,9 @@ const Apuracao = (() => {
   }
   function agendar() {
     clearTimeout(timer);
-    timer = setTimeout(async () => { await atualizar(); agendar(); }, document.hidden ? 60000 : 10000);
+    // Com 100% das seções o resultado é final: basta conferir de vez em quando.
+    const final = (st.resumo?.pct_secoes || 0) >= 0.9999;
+    timer = setTimeout(async () => { await atualizar(); agendar(); }, final ? 300000 : document.hidden ? 60000 : 10000);
   }
   function iniciar(p) {
     pagina = p;
